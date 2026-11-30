@@ -1,3 +1,5 @@
+"""Unit tests for FastAPI endpoints in main.py."""
+
 from fastapi.testclient import TestClient
 from main import app
 
@@ -5,24 +7,28 @@ client = TestClient(app)
 
 
 def test_home():
+    """Test the root endpoint."""
     response = client.get("/")
     assert response.status_code == 200
     assert response.json() == {"message": "it works !"}
 
 
 def test_addition():
+    """Test the addition endpoint."""
     response = client.get("/addition", params={"a": 3, "b": 5})
     assert response.status_code == 200
     assert response.json() == {"result a+b=": 8, "developer": "Dev1"}
 
 
 def test_soustraction():
+    """Test the soustraction endpoint."""
     response = client.get("/soustraction", params={"a": 10, "b": 4})
     assert response.status_code == 200
     assert response.json() == {"result a-b=": 6, "developer": "Dev1"}
 
 
 def test_greeting():
+    """Test the greeting endpoint."""
     response = client.get("/greeting", params={"name": "Achwek"})
     assert response.status_code == 200
     data = response.json()
@@ -33,6 +39,7 @@ def test_greeting():
 
 
 def test_multiply_get_and_post():
+    """Test the multiply endpoint via GET and POST."""
     res_get = client.get("/multiply", params={"a": 3, "b": 4})
     assert res_get.status_code == 200
     assert res_get.json() == {"result a*b=": 12, "developer": "Dev1"}
@@ -43,6 +50,7 @@ def test_multiply_get_and_post():
 
 
 def test_divide_normal_and_zero():
+    """Test the divide endpoint for valid and zero denominators."""
     res_ok = client.post("/divide", params={"a": 10, "b": 2})
     assert res_ok.status_code == 200
     assert res_ok.json() == {"result a/b=": 5.0, "developer": "Dev2"}
